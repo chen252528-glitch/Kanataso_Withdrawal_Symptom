@@ -69,6 +69,24 @@
             letter-spacing: 0.1em;
         }
 
+        .post-btn {
+            display: inline-block;
+            margin-top: 1.5em;
+            padding: 0.5em 1.6em;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            border-radius: 999px;
+            color: #fff;
+            text-decoration: none;
+            font-size: clamp(0.9rem, 2.2vmin, 1.2rem);
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            transition: background 0.2s;
+        }
+
+        .post-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
         @media (orientation: portrait) {
             .wrap {
                 flex-direction: column;
@@ -87,6 +105,7 @@
             <div class="title">かなたん禁断症状</div>
             <div class="days" id="days">---</div>
             <div class="label">Day</div>
+            <a class="post-btn" id="postBtn" href="#" target="_blank" rel="noopener">𝕏 でポストする</a>
         </div>
     </div>
 
@@ -99,7 +118,12 @@
             return Math.max(0, diff);
         }
 
-        document.getElementById('days').textContent = calcDays();
+        const days = calcDays();
+        document.getElementById('days').textContent = days;
+
+        const text = `かなたん禁断症状　Day${days}`;
+        document.getElementById('postBtn').href =
+            'https://x.com/intent/post?text=' + encodeURIComponent(text);
     </script>
 </body>
 </html>

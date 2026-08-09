@@ -1,10 +1,11 @@
 name: Daily post
 
 on:
-  schedule:
-    # GitHub 的 cron 是 UTC 時間;16:20 UTC = 台北時間 00:20
-    - cron: '20 16 * * *'
-  workflow_dispatch: {}  # 讓你可以在 Actions 頁面手動按一下測試
+  # X API 改為付費點數制,自動發文先停用。
+  # 之後若儲值了點數,把下面兩行取消註解就會恢復每天自動發文。
+  # schedule:
+  #   - cron: '20 16 * * *'   # 16:20 UTC = 台北時間 00:20
+  workflow_dispatch: {}  # 保留手動觸發,方便日後測試
 
 jobs:
   post:
