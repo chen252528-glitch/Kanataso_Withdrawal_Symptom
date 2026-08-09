@@ -1,0 +1,27 @@
+name: Daily post
+
+on:
+  schedule:
+    # GitHub 的 cron 是 UTC 時間;16:20 UTC = 台北時間 00:20
+    - cron: '20 16 * * *'
+  workflow_dispatch: {}  # 讓你可以在 Actions 頁面手動按一下測試
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: pip install requests-oauthlib
+
+      - name: Post to X
+        run: python post_tweet.py
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
