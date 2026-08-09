@@ -11,7 +11,7 @@ TIMEZONE = "Asia/Taipei"    # 想改成日本時間就換成 "Asia/Tokyo"
 def main():
     today = datetime.now(ZoneInfo(TIMEZONE)).date()
     days = max(0, (today - START).days)
-    text = f"かなたん禁断症状 DAY {days}"
+    text = f"かなたん禁断症状　Day{days}"
 
     session = OAuth1Session(
         os.environ["X_API_KEY"],
